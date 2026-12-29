@@ -6,6 +6,10 @@ The doctor built his clinic the way he builds his patients: from leftover pieces
 
 ![Street](previews/01_street.jpg)
 
+| Skeleton in the waiting room | Gary in the private ward |
+|---|---|
+| ![Skeleton](previews/close_skeleton.jpg) | ![Gary](previews/close_gary.jpg) |
+
 ## Look at it
 
 Open `index.html` in a browser. It is one file and works without internet.
@@ -63,9 +67,14 @@ npm install
 node build.mjs          # everything, a few minutes
 node build.mjs --fast   # rougher shadows, under a minute
 node walktest.mjs       # walks all routes on the collision mesh, as a person and as the dog
+node facecheck.mjs      # finds faces that would flicker, flipped faces and stretched textures (add: open, for open doors)
+node flicker.mjs        # moves the camera a few millimetres in every room and counts jumping pixels, needs Chromium
+node sculptview.mjs figures.mjs out.jpg   # draws single figures and props on a plain background, needs Chromium
 node atlas.mjs          # redraws posters and labels, needs Chromium (set CHROME=path)
 node shots.mjs ../previews views
 ```
+
+The figures (skeleton, Gary, the patient on the slab, arms, hands, feet, skulls) and the clothes are in `bodies.mjs`, sculpted with `sculpt.mjs`. The first build sculpts them all and takes a minute longer; after that they come from `source/.cache`.
 
 `textures.py` and `extract_textures.py` made the texture set from the kit. The finished textures are included, so they are not needed for a build.
 

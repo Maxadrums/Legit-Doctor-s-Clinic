@@ -1,11 +1,10 @@
 // Everything outside the walls: brain, chimney, crutch, sign, doors to the street, drains, back yard. Plus paving that exists only on the web page.
 import fs from 'fs';import opentype from 'opentype.js';import {V,T,rnd,pick,clamp,mix,sstep,noise,fbm,col,vary,lerpc,at,withM,emit,geo,box,bx,beam,tube,cyl,ball,ring,lathe,surf,plate,poly,part,seed,setWarp} from './lib.mjs';
-import * as P from './plan.mjs';import {W,H,drip,wrap,tubeG,oak,oakD,oakR,purple,grey} from './shell.mjs';import * as K from './props.mjs';const{on,light,colBox,colRamp}=P;
+import * as P from './plan.mjs';import {W,H,drip,wrap,tubeG,oak,oakD,oakR,purple,grey} from './shell.mjs';import {brainM} from './sculpt.mjs';import * as K from './props.mjs';const{on,light,colBox,colRamp}=P;
 const fb=fs.readFileSync(new URL('fonts/SpecialElite-Regular.ttf',import.meta.url)),font=opentype.parse(fb.buffer.slice(fb.byteOffset,fb.byteOffset+fb.byteLength));
-export function brainGeo(R,nu=190,nv=120){const g=new T.SphereGeometry(1,nu,nv),p=g.attributes.position,C=[];const v=V();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();const wx=noise(v.x*2.1+4,v.y*2.1,v.z*2.1)*.55,wy=noise(v.x*2.1,v.y*2.1+8,v.z*2.1)*.55,wz=noise(v.x*2.1,v.y*2.1,v.z*2.1+3)*.55;const n=noise((v.x+wx)*3.7+20,(v.y+wy)*3.7+5,(v.z+wz)*3.7+9),r=Math.sqrt(clamp(Math.abs(n)/.24)),fz=Math.abs(v.z+noise(v.x*2,v.y*2)*.03),f=Math.sqrt(clamp(fz/.09));const h=Math.min(r,f);const k=.86+.14*h-.09*(1-f)-.06*(1-r);p.setXYZ(i,v.x*R[0]*k,v.y*R[1]*k,v.z*R[2]*(k+.02));const c=lerpc([.16,.02,.05],[.78,.27,.4],h);C.push(...c.map(x=>x*(1+.18*noise(v.x*7,v.y*7,v.z*7))))}g.computeVertexNormals();return[g,C]}
 export function street(){part('SM_D_legit');setWarp(P.slump);seed(101);
  // ---- the brain
- {const[g,C]=brainGeo([1.5,1.3,1.6]);at([-3.33,9.62,-1.2],[0,0,-46],()=>{const p=g.attributes.position.array;emit('wet',p,g.attributes.normal.array,new Array(p.length/3*2).fill(0),C,g.index.array)});light([-1.3,11.3,-1.0],[1,.35,.6],4,5,false,'brain glow');
+ {at([-3.33,9.62,-1.2],[0,0,-46],()=>brainM(1.55,14000,1.15));light([-1.3,11.3,-1.0],[1,.35,.6],4,5,false,'brain glow');
   // one plaster on the brain
   at([-2.32,10.52,-.5],[25,0,-46],()=>{for(const r of[35,-55])at([0,.02,0],[0,r,0],()=>box('cloth',.42,.025,.13,col('#c79a78'),{bev:.012,seg:[4,1,1]}))})}
  chimney();sign();doors();
@@ -25,7 +24,7 @@ export function street(){part('SM_D_legit');setWarp(P.slump);seed(101);
  // barrels under the big window
  for(const[x,z,r,h,l]of[[.62,4.25,.33,.88,'b_soup'],[.55,3.5,.3,.8,'b_slime'],[1.05,3.86,.27,.7,null]])at([x,-.005,z],[0,rnd(360),rnd(-1,1)],()=>{K.barrel(r,h,l?oak:oakR)});
  at([.62+.335,.5,4.25],[0,90,2],()=>K.print('b_soup',.27,{}));at([.55+.305,.46,3.5],[0,90,-3],()=>K.print('b_slime',.25,{}));colBox(.2,1.35,0,.85,3.15,4.6);
- at([.62,.86,4.25],[0,0,0],()=>K.fx(()=>P.glowGeo(new T.CylinderGeometry(.262,.262,.02,20),'pink',{mat:'liquid'})));drip2(.93,.84,4.08,.8,'pink');K.puddle(1.3,4.3,.42,.55,'pink',21);light([1.35,.45,4.3],'pink',1.6,3,false,'pink puddle');
+ at([.62,.86,4.25],[0,0,0],()=>K.fx(()=>P.glowGeo(new T.CylinderGeometry(.262,.262,.02,20),'pink',{mat:'liquid'})));drip2(.93,.84,4.08,.8,'pink');K.puddle(1.3,4.3,.42,.55,'pink',21);light([1.35,.45,4.3],'pink',1.6,3,true,'pink puddle');
  // water bowl for the dog, kindly labelled
  at([.95,0,1.42],[0,0,0],()=>{lathe('tile',[[.001,.0],[.13,0],[.15,.012],[.115,.075],[.1,.075],[.09,.03],[.001,.03]],K.tealD,{seg:22});K.fx(()=>P.glowGeo(new T.CylinderGeometry(.104,.104,.006,18).translate(0,.058,0),'green',{mat:'liquid'}));at([.137,.04,0],[-22,90,0],()=>K.print('b_slime',.14,{back:false}))});
  yard();webGround()}

@@ -145,8 +145,8 @@ function ground(){seed(51);const F=D.F1,c1=col('#b9d3c9'),c2=col('#2b6d6e'),wb=w
 }
 /** floor boards along z (top) or a board ceiling (seen from below) */
 function boards(y,x0,x1,z0,z1,down,c){for(let x=x0,i=0;x<x1-.02;i++){const w=Math.min(rnd(.16,.27),x1-x);let z=z0-(i%3)*.7;while(z<z1){const l=rnd(1.8,3.2),a=Math.max(z,z0),b=Math.min(z+l,z1);z+=l;if(b-a<.05)continue;let seg=[[a,b]];if(x+w/2>-9.08&&x+w/2<-5.75)seg=seg.flatMap(([p,q])=>[[p,Math.min(q,1)],[Math.max(p,2.3),q]].filter(r=>r[1]-r[0]>.03));for(const[p,q]of seg)at([x+w/2,y+rnd(.004),(p+q)/2],[0,0,0],()=>box('wood',w-.007,.03,q-p-.005,vary(c,.18),{bev:.005,seg:[1,1,Math.max(1,Math.round((q-p)/.7))],skip:down?'+y':'-y',grain:2}))}x+=w}}
-function upstairs(){seed(61);const F=D.F2;boards(F-.015,-10.5,.15,-5.1,5.7,false,col('#8d6a56'));
- bx('wood',-9.12,-9.06,2.92,F-.0,.95,2.35,oak,{bev:.006,seg:[1,1,4]});bx('wood',-5.78,-5.72,2.92,F-.0,.95,2.35,oak,{bev:.006,seg:[1,1,4]});for(const z of[.97,2.33])bx('wood',-9.08,-5.75,2.92,F-.002,z-.03,z+.03,oak,{bev:.006,seg:[8,1,1]});
+function upstairs(){seed(61);const F=D.F2;for(const[x0,x1,z0,z1]of[[-10.6,-9.07,-5.2,5.8],[-5.76,.2,-5.2,5.8],[-9.07,-5.76,-5.2,.98],[-9.07,-5.76,2.32,5.8]])bx('matte',x0,x1,3.13,3.16,z0,z1,[.012,.009,.009],{bev:0});/* nobody looks through the gaps to the room below */boards(F-.015,-10.5,.15,-5.1,5.7,false,col('#8d6a56'));
+ bx('wood',-9.12,-9.06,2.92,F-.0,.95,2.35,oak,{bev:.006,seg:[1,1,4]});bx('wood',-5.78,-5.72,2.92,F-.0,.95,2.35,oak,{bev:.006,seg:[1,1,4]});for(const z of[.97,2.33])bx('wood',-9.058,-5.782,2.92,F-.002,z-.03,z+.03,oak,{bev:.006,seg:[8,1,1]});
  const fb=wall('x',.15,-1),lb=wall('z',5.7,-1),rb=wall('z',-5.1,1),bb=wall('x',-10.5,1),up=['#b8c9c0','#a7bab4','#c3c4b2','#a9afb5'].map(h=>col(h,.85)),B={y0:F,cell:.1,pal:up,amp:.018};
  const tf=z=>z>=.6&&z<=6?rWing(z):Math.abs(z+2.6)<.95?rDorm(z):5.88;
  inner(fb,{...B,a0:-5.1,a1:1.35,top:z=>Math.min(tf(z),z>.6?rWing(z):99),kinks:[.6,.6001,-3.55,-3.5501,-2.6,-1.65,-1.6499,.787],holes:[H.eye2]});inner(fb,{...B,a0:1.5,a1:5.7,top:tf,kinks:[3.3,5.813],holes:[H.eye1]});
@@ -162,7 +162,7 @@ function upstairs(){seed(61);const F=D.F2;boards(F-.015,-10.5,.15,-5.1,5.7,false
  // skirting
  const sk=(w,a0,a1)=>on(w,(a0+a1)/2,F+.07,.015,()=>box('wood',a1-a0,.14,.03,oakD,{bev:.008,skip:'-z',seg:[Math.ceil((a1-a0)/.5),1,1]}));sk(fb,-5.1,1.35);sk(fb,1.5,5.7);sk(lb,-5.5,.15);sk(rb,-5.5,.15);sk(lb,-10.5,-5.65);sk(rb,-10.5,-5.65);sk(bb,-5.1,-1.15);sk(bb,-1,2.3);sk(bb,2.45,5.7);sk(w1,-5.1,-.75);sk(w1,.75,1.35);sk(w1,1.5,5.7);sk(p,-5.5,-3.62);sk(p,-2.08,.15);sk(q,-5.5,-3.62);sk(q,-2.08,.15);sk(m,-10.5,-8.72);sk(m,-7.48,-5.65);sk(mb,-10.5,-8.72);sk(mb,-7.48,-5.65);sk(rr,-9.28,-5.65);sk(w1b,-5.1,-1.15);sk(w1b,2.45,5.7);
  // ceilings of the back rooms
- for(let x=-10.45,i=0;x<-5.66;i++){const w=Math.min(rnd(.18,.28),-5.65-x);for(const[z0,z1]of[[-5.1,-1.15],[-1,2.3],[2.45,5.7]])bx('wood',x,x+w-.006,5.5,5.53,z0,z1,vary(oakR,.18),{bev:.004,seg:[1,1,5],skip:'+y',grain:2});x+=w}
+ for(let x=-10.45,i=0;x<-5.66;i++){let w=rnd(.18,.28);if(x+w>-5.74)w=-5.65-x;for(const[z0,z1]of[[-5.1,-1.15],[-1,2.3],[2.45,5.7]])bx('wood',x,x+w-.006,5.5,5.53,z0,z1,vary(oakR,.18),{bev:.004,seg:[1,1,5],skip:'+y',grain:2});x+=w}
  for(const x of[-10,-8.6,-7.2,-5.9])TB([x,5.43,-5.1],[x,5.43,5.7],.15,.17,oakD,{seg:.8});
  const cb=(...v)=>colBox(...v);cb(.15,.4,3.1,7,-5.4,6);cb(-10.8,-10.5,3.1,5.6,-5.4,6);cb(-5.65,-5.5,F,6,-5.1,-.62);cb(-5.65,-5.5,F,6,.62,5.7);cb(-5.65,-5.5,5.5,6,-.62,.62);cb(-5.5,-3.5,F,6,1.35,1.5);cb(-2.2,.15,F,6,1.35,1.5);cb(-10.5,-8.6,F,5.5,-1.15,-1);cb(-7.6,-5.65,F,5.5,-1.15,-1);cb(-9.4,-5.65,F,5.5,2.3,2.45);cb(-10.5,-10.35,F,5.5,2.3,2.45);cb(-10.5,-5.65,5.5,5.6,-5.1,5.7);
 }
@@ -184,4 +184,4 @@ function stairs(){seed(71);const F=D.F1,n=18,rh=(D.F2-F)/n,tr=.24,xs=-5.0,z0=1.0
  for(let z=1.25;z<2.25;z+=.21)at([-5.72,D.F2,z],[0,0,0],()=>bone(.9));beam([-5.72,D.F2+.94,1.04],[-5.72,D.F2+.94,2.3],.07,.08,oakR,{wob:.004,ch:.3});
 }
 
-export const skull=(r,c=col('#d2c8ab'))=>{ball('matte',r,c,{s:[1,.95,1.12],seg:[18,14],shade:(x,y,z)=>{const e=Math.min(Math.hypot(x-r*.36,y+r*.08,z-r*.95),Math.hypot(x+r*.36,y+r*.08,z-r*.95));return e<r*.3?.05:Math.hypot(x,y+r*.42,z-r*1.0)<r*.13?.08:1}});at([0,-r*.72,r*.5],[0,0,0],()=>{box('matte',r*.95,r*.42,r*.8,c,{bev:r*.15,seg:[2,1,1]});for(let i=-2;i<=2;i++)at([i*r*.17,r*.05,r*.41],[0,0,0],()=>box('matte',r*.14,r*.26,r*.05,vary(col('#e0d5b0'),.1),{bev:r*.03}))})};
+let skullF=null;export const setSkull=f=>{skullF=f};export const skull=(r,c2)=>skullF?skullF(r):skull0(r,c2);const skull0=(r,c=col('#d2c8ab'))=>{ball('matte',r,c,{s:[1,.95,1.12],seg:[18,14],shade:(x,y,z)=>{const e=Math.min(Math.hypot(x-r*.36,y+r*.08,z-r*.95),Math.hypot(x+r*.36,y+r*.08,z-r*.95));return e<r*.3?.05:Math.hypot(x,y+r*.42,z-r*1.0)<r*.13?.08:1}});at([0,-r*.72,r*.5],[0,0,0],()=>{box('matte',r*.95,r*.42,r*.8,c,{bev:r*.15,seg:[2,1,1]});for(let i=-2;i<=2;i++)at([i*r*.17,r*.05,r*.41],[0,0,0],()=>box('matte',r*.14,r*.26,r*.05,vary(col('#e0d5b0'),.1),{bev:r*.03}))})};

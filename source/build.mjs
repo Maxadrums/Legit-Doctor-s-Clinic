@@ -6,7 +6,7 @@ const out=new URL('../',import.meta.url).pathname,here=new URL('./',import.meta.
 // ------ materials. Colours come from vertex colours, textures are neutral
 const tex=n=>fs.readFileSync(here+'textures/'+n);
 const MAT={stone:{C:'stone_C.jpg',N:'stone_N.jpg',r:.82},wood:{C:'wood_C.jpg',N:'wood_N.jpg',r:.78},plaster:{C:'plaster_C.jpg',N:'plaster_N.jpg',r:.9},slate:{C:'slate_C.jpg',N:'slate_N.jpg',R:'slate_R.jpg',r:1},iron:{C:'iron_C.jpg',N:'iron_N.jpg',R:'iron_R.jpg',r:1,m:.8},moss:{C:'moss_C.jpg',N:'moss_N.jpg',R:'moss_R.jpg',r:1},
- tile:{r:.24},matte:{r:.72},cloth:{r:.95},metal:{r:.32,m:.85},wet:{r:.14},print:{C:'print_C.jpg',r:.8},glow:{E:'glow.png',r:.35,es:2},glass:{r:.06,a:.22,fx:1},liquid:{E:'glow.png',r:.08,a:.82,es:1.2,fx:1}};
+ tile:{r:.24},matte:{r:.72},cloth:{r:.95},metal:{r:.32,m:.85},wet:{r:.14},print:{C:'print_C.jpg',r:.8},glow:{E:'glow.png',r:.35,es:2},glass:{r:.06,a:.22,fx:1},liquid:{E:'glow.png',r:.08,a:.62,es:1.1,fx:1}};
 // glow palette, sRGB
 const pal={teal:'#169aa2',ice:'#5cc9c8',deep:'#0b566c',amber:'#ff9a35',green:'#46ff2a',pink:'#ff3f86',flame:'#ffc24a',navy:'#0c2c5c',xray:'#8dfbff',dim:'#0b3b3f',pale:'#e8fff8',red:'#e0202c',sign:'#25dcdc',sign2:'#8ffcf4',x14:'#000000',x15:'#000000'};
 {const{default:sharp}=await import('sharp');const w=16,b=Buffer.alloc(NG*w*w*3);for(const k in glow){const c=parseInt(pal[k].slice(1),16);for(let y=0;y<w;y++)for(let x=0;x<w;x++){const o=(y*NG*w+glow[k]*w+x)*3;b[o]=c>>16;b[o+1]=c>>8&255;b[o+2]=c&255}}fs.writeFileSync(here+'textures/glow.png',await sharp(b,{raw:{width:NG*w,height:w,channels:3}}).png().toBuffer())}
