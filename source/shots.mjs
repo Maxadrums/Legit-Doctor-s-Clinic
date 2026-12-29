@@ -1,0 +1,6 @@
+// node shots.mjs outdir name:px,py,pz:lx,ly,lz[:fov[:closed]] ...   or  node shots.mjs outdir views   (previews)
+import {chromium} from 'playwright-core';import {views} from './views.mjs';
+const[,,out,...a]=process.argv;const size=(process.env.SIZE||'1280x720').split('x').map(Number);const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:size[0],height:size[1]}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()=='error'||m.type()=='warning')console.log(m.text().slice(0,600))});
+await p.goto('file://'+new URL('../index.html',import.meta.url).pathname+'?shot=1');await p.waitForFunction('window.__ready',null,{timeout:100000});
+const list=a[0]=='views'?views.map(([n,q,l],i)=>[String(i+1).padStart(2,'0')+'_'+n.toLowerCase().replaceAll(' ','_'),q,l,68,1]):a.map(s=>{const[n,q,l,f,c]=s.split(':');return[n,q.split(',').map(Number),l.split(',').map(Number),+f||68,c?0:1]});
+for(const[n,q,l,f,o]of list){await p.evaluate(([q,l,f,o])=>window.__shot(q,l,f,o),[q,l,f,o]);await p.locator('canvas').screenshot({path:`${out}/${n}.jpg`,type:'jpeg',quality:92,timeout:90000})}await b.close();

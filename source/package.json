@@ -1,0 +1,22 @@
+{
+ "name": "legit-doctors-clinic",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "description": "Code that builds the Legit Doctor's Clinic",
+ "scripts": {
+  "build": "node build.mjs",
+  "fast": "node build.mjs --fast",
+  "posters": "node atlas.mjs",
+  "walk": "node walktest.mjs",
+  "previews": "node shots.mjs ../previews views"
+ },
+ "dependencies": {
+  "esbuild": "^0.28.2",
+  "opentype.js": "^2.0.2",
+  "playwright-core": "^1.66.1",
+  "sharp": "^0.35.6",
+  "three": "0.170.0",
+  "three-mesh-bvh": "0.7.8"
+ }
+}
